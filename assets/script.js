@@ -8,7 +8,7 @@ const CONFIG = {
   profile_image: "assets/img/profile.jpg",
   
   // MODIFICATION ICI : Le portfolio pointe maintenant vers le PDF
-  portfolio_url: "assets/portfolio.pdf", 
+  portfolio_url: "assets/docs/portfolio.pdf", 
   
   cv_url: "assets/docs/cv.pdf",
 
