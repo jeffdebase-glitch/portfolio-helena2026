@@ -4,10 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f3ee" />
+
   <title>Helena Casulli — Architecture d’intérieur</title>
-  <meta name="description" content="Portfolio de Helena Casulli — Étudiante en architecture d’intérieur (ESAM Design). Recherche stage 2 mois (Juin-Sept 2026)." />
-  <link rel="stylesheet" href="./assets/styles.css" />
-  <script defer src="./assets/script.js"></script>
+  <meta name="description" content="Portfolio minimaliste premium — Étudiante en architecture d’intérieur (ESAM Design, Paris 17e). Recherche stage 2 mois (juin à septembre 2026)." />
+
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/script.js"></script>
 </head>
 
 <body>
@@ -17,14 +20,14 @@
     <div class="wrap topbar__inner">
       <a class="brand" href="#" aria-label="Retour en haut">
         <span class="brand__dot" aria-hidden="true"></span>
-        <span class="brand__text" data-bind="name">Helena Casulli</span>
+        <span class="brand__text" data-bind="name">Prénom NOM</span>
       </a>
 
       <nav class="nav" aria-label="Navigation">
         <a class="nav__link" href="#about">À propos</a>
         <a class="nav__link" href="#work">Réalisations</a>
+        <a class="nav__link" href="#" target="_blank" data-bind-attr="href:portfolio_url">Portfolio (PDF)</a>
         <a class="nav__link" href="#contact">Contact</a>
-        <a class="nav__link btn-nav-cta" href="./assets/portfolio.pdf" target="_blank">Book PDF ↗</a>
       </nav>
     </div>
   </header>
@@ -32,30 +35,57 @@
   <main id="main">
     <section class="hero" aria-label="Présentation">
       <div class="wrap hero__grid">
-        <div class="hero__content">
-          <p class="kicker" data-bind="subtitle">Architecture d’intérieur — ESAM Design</p>
-          <h1 class="title"><span data-bind="name">Helena Casulli</span></h1>
-          <p class="lead" data-bind="stage_desc">Recherche stage (2 mois) — Juin à Septembre 2026</p>
-
-          <div class="actions" role="group">
-            <a class="btn btn--primary" href="./assets/portfolio.pdf" target="_blank">
-              Voir mon Portfolio (PDF) <span aria-hidden="true">↗</span>
-            </a>
-            
-            <a class="btn btn--soft" href="./assets/CV.pdf" download>
-              Télécharger CV <span aria-hidden="true">⤓</span>
-            </a>
-          </div>
-
-          <div class="meta">
-            <span class="pill"><span class="pill__dot"></span>Paris 17e / Île-de-France</span>
-            <span class="pill"><span class="pill__dot"></span>Disponible Juin 2026</span>
+        <div class="hero__media">
+          <div class="avatar">
+            <img
+              class="avatar__img"
+              src="assets/img/profile.jpg"
+              alt="Photo de profil"
+              width="260"
+              height="260"
+              loading="eager"
+              decoding="async"
+              data-bind-attr="src:profile_image"
+            />
           </div>
         </div>
 
-        <div class="hero__media">
-          <div class="avatar">
-            <img class="avatar__img" src="./assets/photo.jpg" alt="Portrait" width="300" height="300" loading="eager">
+        <div class="hero__content">
+          <p class="kicker" data-bind="subtitle">
+            Étudiante en architecture d’intérieur — ESAM Design (Paris 17e)
+          </p>
+
+          <h1 class="title">
+            <span data-bind="name">Prénom NOM</span>
+          </h1>
+
+          <p class="lead lead--stage" data-bind="stage_dates">
+            Recherche stage (2 mois) — Juin à Septembre 2026
+          </p>
+
+          <div class="actions" role="group" aria-label="Actions principales">
+            <a class="btn btn--primary" href="#" target="_blank" rel="noreferrer" data-bind-attr="href:portfolio_url">
+              Voir mon portfolio (PDF) <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="btn btn--soft" href="assets/docs/cv.pdf" download data-bind-attr="href:cv_url">
+              Télécharger mon CV <span aria-hidden="true">⤓</span>
+            </a>
+
+            <a class="btn btn--ghost" href="#contact">
+              Me contacter <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="meta" aria-label="Informations">
+            <span class="pill">
+              <span class="pill__dot" aria-hidden="true"></span>
+              <span data-bind="location">Paris / Île-de-France</span>
+            </span>
+            <span class="pill">
+              <span class="pill__dot" aria-hidden="true"></span>
+              <span data-bind="availability">Disponible à partir de juin 2026</span>
+            </span>
           </div>
         </div>
       </div>
@@ -65,14 +95,20 @@
       <div class="wrap">
         <header class="head">
           <h2 class="h2">À propos</h2>
+          <p class="sub">Une approche sobre, structurée, attentive aux matières, à la lumière et aux usages.</p>
         </header>
+
         <div class="cols">
           <article class="card">
-            <p class="text" data-bind="about_text">Chargement...</p>
+            <p class="text" data-bind="about_text">
+              En 2e année d’architecture d’intérieur à l’ESAM Design...
+            </p>
+            <ul class="bullets" aria-label="Compétences" data-bind-list="skills"></ul>
           </article>
-          <aside class="card card--aside">
-            <h3 class="h3">Compétences</h3>
-            <ul class="checks" data-bind-list="skills"></ul>
+
+          <aside class="card card--aside" aria-label="Points forts">
+            <h3 class="h3">Points forts</h3>
+            <ul class="checks" data-bind-list="highlights"></ul>
           </aside>
         </div>
       </div>
@@ -81,52 +117,99 @@
     <section id="work" class="section">
       <div class="wrap">
         <header class="head">
-          <h2 class="h2">Projets sélectionnés</h2>
-          <p class="sub">Aperçu rapide. Le portfolio complet est disponible en PDF.</p>
+          <h2 class="h2">Réalisations</h2>
+          <p class="sub">Cliquez pour agrandir. Flèches clavier + swipe mobile.</p>
         </header>
-        <div class="grid" id="projectsGrid"></div>
-        
-        <div style="margin-top: 3rem; text-align: center;">
-            <a href="./assets/portfolio.pdf" target="_blank" class="btn btn--soft">Ouvrir le dossier complet (PDF) →</a>
+        <div class="grid" id="projectsGrid" aria-label="Grille des réalisations"></div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section">
+      <div class="wrap">
+        <header class="head">
+          <h2 class="h2">Portfolio complet</h2>
+          <p class="sub">Accéder à l’ensemble des projets et planches techniques.</p>
+        </header>
+
+        <div class="card card--cta">
+          <div>
+            <h3 class="h3">Télécharger le dossier complet</h3>
+            <p class="text muted">Le fichier PDF regroupe l'ensemble de mes projets, plans, rendus 3D et détails techniques.</p>
+          </div>
+
+          <div class="cta">
+            <a class="btn btn--primary" href="#" target="_blank" rel="noreferrer" data-bind-attr="href:portfolio_url">
+              Ouvrir le portfolio (PDF) <span aria-hidden="true">↗</span>
+            </a>
+            <div class="small muted">
+              <span data-bind="school">ESAM Design</span> · <span data-bind="stage_dates">Juin 2026</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="contact" class="section">
       <div class="wrap">
-        <header class="head"><h2 class="h2">Contact</h2></header>
+        <header class="head">
+          <h2 class="h2">Contact</h2>
+        </header>
+
         <div class="cols">
           <div class="card">
             <div class="row">
               <div class="row__k">Email</div>
-              <div class="row__v"><a class="link" href="" data-bind-attr="href:mailto" data-bind="email">...</a></div>
-              <div class="row__a"><button class="btn btn--soft btn--sm" id="copyEmail">Copier</button></div>
+              <div class="row__v">
+                <a class="link" href="" data-bind-attr="href:mailto" data-bind="email">...</a>
+              </div>
+              <div class="row__a">
+                <button class="btn btn--soft btn--sm" type="button" id="copyEmail">Copier</button>
+              </div>
             </div>
+
+            <div class="row" id="phoneRow">
+              <div class="row__k">Téléphone</div>
+              <div class="row__v">
+                <a class="link" href="" data-bind-attr="href:tel" data-bind="phone">...</a>
+              </div>
+              <div class="row__a">
+                <button class="btn btn--ghost btn--sm" type="button" id="togglePhone">Masquer</button>
+              </div>
+            </div>
+
             <div class="row">
-              <div class="row__k">LinkedIn</div>
-              <div class="row__v"><a class="link" href="#" target="_blank" data-bind-attr="href:linkedin">Voir profil</a></div>
+              <div class="row__k">Lieu</div>
+              <div class="row__v" data-bind="location">...</div>
             </div>
-            <div id="toast" class="toast">Email copié !</div>
+            <div class="toast" id="toast" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <div class="wrap footer__inner">
-      <p class="muted">© 2026 Helena Casulli</p>
+      <p class="muted">© <span id="year"></span> <span data-bind="name"></span></p>
+      <a class="to-top" href="#" aria-label="Retour en haut">↑</a>
     </div>
   </footer>
 
   <div class="modal" id="lightbox" aria-hidden="true">
     <div class="modal__backdrop" data-close-modal></div>
-    <div class="modal__panel">
-      <button class="icon modal__close" data-close-modal>✕</button>
-      <img id="lightboxImg" alt="" />
-      <div class="modal__cap">
-        <h3 id="lightboxTitle"></h3>
-        <p id="lightboxDesc"></p>
+    <div class="modal__panel" role="dialog" aria-modal="true">
+      <button class="icon modal__close" type="button" aria-label="Fermer" data-close-modal>✕</button>
+      <figure class="modal__figure">
+        <img id="lightboxImg" alt="" />
+        <figcaption class="modal__cap">
+          <div class="cap__t" id="lightboxTitle"></div>
+          <div class="cap__d" id="lightboxDesc"></div>
+        </figcaption>
+      </figure>
+      <div class="modal__nav">
+        <button class="icon" type="button" id="prevBtn">←</button>
+        <div class="modal__count" id="countLabel"></div>
+        <button class="icon" type="button" id="nextBtn">→</button>
       </div>
     </div>
   </div>
