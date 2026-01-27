@@ -1,13 +1,16 @@
 /* --- CONFIGURATION --- */
 const CONFIG = {
     name: "Helena Casulli",
-    email: "ton.email@gmail.com", // Mets ton vrai email
-    linkedin: "https://linkedin.com/in/ton-profil", // Mets ton lien LinkedIn
+    email: "ton.email@gmail.com", 
+    linkedin: "https://linkedin.com/in/ton-profil",
     
-    // Texte "À propos"
-    aboutText: "Étudiante en 2e année à l'ESAM Design, je développe une approche sensible de l'espace. Passionnée par les matières brutes et la lumière, je cherche à créer des lieux qui ont une âme. Mon objectif pour ce stage est d'apprendre les réalités du terrain et d'apporter mon aide sur les phases de conception (plans, 3D, moodboards).",
+    // C'est ICI qu'il y avait l'erreur. 
+    // Avant c'était "aboutText", maintenant c'est "about_text" pour correspondre au HTML.
+    about_text: "Étudiante en 2e année à l'ESAM Design, je développe une approche sensible de l'espace. Passionnée par les matières brutes et la lumière, je cherche à créer des lieux qui ont une âme. Mon objectif pour ce stage est d'apprendre les réalités du terrain et d'apporter mon aide sur les phases de conception (plans, 3D, moodboards).",
     
-    // Liste à puces "Compétences"
+    // ICI aussi : "stage_desc" (et non stage_dates)
+    stage_desc: "Recherche stage (2 mois) — Juin à Septembre 2026",
+
     skills: [
         "AutoCAD / SketchUp",
         "Suite Adobe (Indesign/Photoshop)",
@@ -16,13 +19,12 @@ const CONFIG = {
         "Anglais courant"
     ],
 
-    // Tes projets (Affiche les 6 cartes)
     projects: [
         {
             title: "Appartement Haussmannien",
             desc: "Rénovation complète T3 - Paris",
             tags: "#Rénovation #Habitat",
-            img: "./assets/projets/p01.jpg" // Assure-toi d'avoir cette image
+            img: "./assets/projets/p01.jpg" 
         },
         {
             title: "Pop-up Store",
@@ -35,15 +37,14 @@ const CONFIG = {
             desc: "Extension et réaménagement RDC",
             tags: "#Architecture #Bois",
             img: "./assets/projets/p03.jpg"
-        },
-        // Tu peux en ajouter d'autres ici...
+        }
     ]
 };
 
-/* --- LOGIQUE (Ne pas toucher sauf si tu connais) --- */
+/* --- LOGIQUE (NE PAS TOUCHER) --- */
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. Remplir les textes (Data Binding)
+    // 1. Remplir les textes
     document.querySelectorAll('[data-bind]').forEach(el => {
         const key = el.getAttribute('data-bind');
         if (CONFIG[key]) el.textContent = CONFIG[key];
@@ -56,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         else if (CONFIG[key]) el.setAttribute(attr, CONFIG[key]);
     });
 
-    // 2. Remplir la liste About (Compétences)
+    // 2. Remplir la liste Compétences
     const skillsList = document.querySelector('[data-bind-list="skills"]');
     if(skillsList) {
         CONFIG.skills.forEach(skill => {
@@ -69,20 +70,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Générer la Grille de Projets
     const grid = document.getElementById('projectsGrid');
-    CONFIG.projects.forEach((proj, index) => {
-        const card = document.createElement('div');
-        card.className = 'work-item';
-        card.innerHTML = `
-            <img src="${proj.img}" class="work-img" alt="${proj.title}" loading="lazy">
-            <div class="work-overlay">
-                <div class="work-title">${proj.title}</div>
-                <div class="work-tags">${proj.tags}</div>
-            </div>
-        `;
-        // Ouvrir Lightbox au clic
-        card.addEventListener('click', () => openLightbox(proj));
-        grid.appendChild(card);
-    });
+    if(grid) {
+        CONFIG.projects.forEach((proj) => {
+            const card = document.createElement('div');
+            card.className = 'work-item';
+            card.innerHTML = `
+                <img src="${proj.img}" class="work-img" alt="${proj.title}" loading="lazy">
+                <div class="work-overlay">
+                    <div class="work-title">${proj.title}</div>
+                    <div class="work-tags">${proj.tags}</div>
+                </div>
+            `;
+            card.addEventListener('click', () => openLightbox(proj));
+            grid.appendChild(card);
+        });
+    }
 
     // 4. Système de Lightbox
     const modal = document.getElementById('lightbox');
@@ -92,25 +94,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeModal = document.querySelectorAll('[data-close-modal]');
 
     function openLightbox(proj) {
-        modalImg.src = proj.img;
-        modalTitle.textContent = proj.title;
-        modalDesc.textContent = proj.desc;
-        modal.setAttribute('aria-hidden', 'false');
+        if(modal) {
+            modalImg.src = proj.img;
+            modalTitle.textContent = proj.title;
+            modalDesc.textContent = proj.desc;
+            modal.setAttribute('aria-hidden', 'false');
+        }
     }
 
-    closeModal.forEach(btn => btn.addEventListener('click', () => {
-        modal.setAttribute('aria-hidden', 'true');
-    }));
-
-    // 5. Copier Email
-    const copyBtn = document.getElementById('copyEmail');
-    const toast = document.getElementById('toast');
-    if(copyBtn) {
-        copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(CONFIG.email).then(() => {
-                toast.classList.add('visible');
-                setTimeout(() => toast.classList.remove('visible'), 2000);
-            });
-        });
+    if(closeModal) {
+        closeModal.forEach(btn => btn.addEventListener('click', () => {
+            modal.setAttribute('aria-hidden', 'true');
+        }));
     }
 });
