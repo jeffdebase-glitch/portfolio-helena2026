@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Preview refonte — Helena Casulli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Comparaison côte à côte ─── */
+    body { margin: 0; font-family: system-ui; background: #e8e5e0; }
+    .compare-bar {
+      position: sticky; top: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: center; gap: 32px;
+      padding: 10px 24px;
+      background: #1a1a1a; color: #fff; font-size: 13px; letter-spacing: .4px;
+    }
+    .compare-bar span { opacity: .5; }
+    .compare-bar strong { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: .5px; }
+    .badge--old { background: #444; }
+    .badge--new { background: #c4714a; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 900px) { .columns { grid-template-columns: 1fr; } }
+    .col-label {
+      text-align: center; padding: 14px; font-size: 12px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .col-label--old { background: #d4d0cb; color: #666; }
+    .col-label--new { background: #c4714a; color: #fff; }
+    .divider { width: 2px; background: #1a1a1a; position: relative; }
+
+    /* ─────────────────────────────────── */
+    /* COLONNE ACTUELLE                    */
+    /* ─────────────────────────────────── */
+    .old {
+      --bg: #f6f3ee;
+      --bg2: #fbfaf7;
+      --panel: rgba(255,255,255,.86);
+      --panel2: rgba(255,255,255,.96);
+      --text: #141414;
+      --muted: #5c5c5c;
+      --line: rgba(0,0,0,.10);
+      --shadow: 0 24px 64px rgba(0,0,0,.10);
+      --shadow2: 0 12px 28px rgba(0,0,0,.08);
+      --r: 18px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 24px 48px;
+    }
+    .old * { box-sizing: border-box; }
+    .old img { max-width: 100%; display: block; }
+
+    .old .topbar {
+      padding: 12px 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid var(--line); margin-bottom: 32px;
+    }
+    .old .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .old .brand__dot { width: 11px; height: 11px; border-radius: 999px; background: var(--text); opacity: .9; }
+    .old .brand__text { font-weight: 650; letter-spacing: .2px; font-size: 14px; }
+    .old .nav { display: flex; gap: 8px; }
+    .old .nav__link { text-decoration: none; color: var(--muted); padding: 8px 10px; border-radius: 12px; font-size: 13px; }
+
+    .old .hero { padding: 0 0 24px; }
+    .old .hero__grid { display: grid; grid-template-columns: 200px 1fr; gap: 42px; align-items: center; }
+    .old .avatar { width: 180px; padding: 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow2); }
+    .old .avatar__img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 999px; }
+    .old .kicker { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+    .old .title { margin: 0; font-size: 48px; line-height: 1.02; letter-spacing: -0.8px; font-family: var(--font); font-weight: 700; }
+    .old .title::after { content: ""; display: block; width: 64px; height: 3px; background: currentColor; margin-top: 14px; opacity: .12; }
+    .old .lead--stage {
+      margin: 14px 0 16px; font-size: 18px; font-weight: 750; color: var(--text);
+      background: rgba(255,255,255,.88); border: 1px solid rgba(0,0,0,.08);
+      border-left: 4px solid rgba(20,20,20,.70);
+      border-radius: 14px; padding: 12px 12px; box-shadow: var(--shadow2);
+    }
+    .old .actions { display: flex; gap: 10px; margin: 14px 0 14px; flex-wrap: wrap; }
+    .old .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+      text-decoration: none; background: var(--panel); box-shadow: var(--shadow2); font-size: 14px;
+    }
+    .old .btn--primary { background: var(--text); color: var(--bg); }
+    .old .btn--soft { background: var(--panel); color: var(--text); }
+    .old .btn--ghost { background: transparent; color: var(--muted); box-shadow: none; }
+    .old .meta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .old .pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.85); font-size: 13px; }
+    .old .pill__dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(20,20,20,.70); }
+
+    .old .section { padding: 44px 0; border-top: 1px solid var(--line); }
+    .old .h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: .2px; }
+    .old .sub { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    .old .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow2); }
+    .old .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .old .project { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: rgba(255,255,255,.86); box-shadow: var(--shadow2); }
+    .old .project__img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #e0ddd8; }
+    .old .project__body { padding: 12px; }
+    .old .project__t { margin: 0 0 4px; font-size: 15px; }
+    .old .project__d { margin: 0; color: var(--muted); font-size: 13px; }
+    .old .img-placeholder { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, #e8e3dc, #d5cfc6); display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 12px; }
+
+    /* ─────────────────────────────────── */
+    /* COLONNE REFONTE                     */
+    /* ─────────────────────────────────── */
+    .new {
+      --bg: #f6f3ee;
+      --bg2: #faf7f2;
+      --panel: rgba(255,255,255,.82);
+      --panel2: rgba(255,255,255,.96);
+      --text: #141414;
+      --muted: #6b6560;
+      --line: rgba(0,0,0,.09);
+      --accent: #c4714a;
+      --accent-soft: rgba(196,113,74,.08);
+      --accent-border: rgba(196,113,74,.30);
+      --shadow: 0 24px 64px rgba(0,0,0,.09);
+      --shadow2: 0 8px 24px rgba(0,0,0,.07);
+      --r: 18px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --serif: 'Cormorant Garant', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --mono: ui-monospace, monospace;
+
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 24px 48px;
+    }
+    .new * { box-sizing: border-box; }
+    .new img { max-width: 100%; display: block; }
+
+    /* Topbar */
+    .new .topbar {
+      padding: 12px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid var(--line); margin-bottom: 32px;
+    }
+    .new .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .new .brand__dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }
+    .new .brand__text { font-family: var(--serif); font-weight: 600; font-size: 15px; letter-spacing: .3px; }
+    .new .nav { display: flex; gap: 6px; }
+    .new .nav__link {
+      text-decoration: none; color: var(--muted); padding: 7px 11px;
+      border-radius: 10px; font-size: 13px; font-weight: 400;
+    }
+    .new .nav__link:last-child {
+      background: var(--accent); color: #fff; font-weight: 500;
+    }
+
+    /* Hero */
+    .new .hero { padding: 0 0 24px; }
+    .new .hero__grid { display: grid; grid-template-columns: 210px 1fr; gap: 48px; align-items: center; }
+    .new .avatar {
+      width: 200px; border-radius: 20px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow2);
+      overflow: hidden;
+    }
+    .new .avatar__img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+    .new .kicker { margin: 0 0 10px; color: var(--accent); font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; }
+    .new .title {
+      margin: 0; line-height: 1;
+      font-family: var(--serif); font-weight: 600; font-size: 54px;
+      letter-spacing: -1px;
+    }
+    .new .title::after {
+      content: ""; display: block; width: 48px; height: 2px;
+      background: var(--accent); margin-top: 16px; opacity: 1;
+      border-radius: 2px;
+    }
+    .new .lead--stage {
+      margin: 16px 0 18px; font-size: 15px; font-weight: 400;
+      color: var(--text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px; padding: 12px 14px;
+      font-family: var(--sans);
+    }
+    .new .actions { display: flex; gap: 10px; margin: 16px 0 16px; flex-wrap: wrap; }
+    .new .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line);
+      text-decoration: none; font-size: 13.5px; font-family: var(--sans); font-weight: 400;
+      background: var(--panel); box-shadow: var(--shadow2);
+    }
+    .new .btn--primary { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 8px 24px rgba(196,113,74,.28); }
+    .new .btn--soft { background: var(--panel); color: var(--text); }
+    .new .btn--ghost { background: transparent; color: var(--muted); box-shadow: none; }
+    .new .meta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .new .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft); font-size: 12.5px;
+    }
+    .new .pill__dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+
+    /* Sections */
+    .new .section { padding: 44px 0; border-top: 1px solid var(--line); }
+    .new .h2 {
+      margin: 0 0 4px;
+      font-family: var(--serif); font-size: 34px; font-weight: 600;
+      letter-spacing: -.5px; line-height: 1.1;
+    }
+    .new .sub { margin: 0 0 24px; color: var(--muted); font-size: 14px; font-weight: 300; }
+    .new .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow2); }
+
+    /* Project grid — bento style */
+    .new .grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .new .project {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line); background: var(--panel2);
+      box-shadow: var(--shadow2);
+    }
+    .new .project:nth-child(1) { grid-column: span 4; }
+    .new .project:nth-child(2) { grid-column: span 2; }
+    .new .project:nth-child(3) { grid-column: span 2; }
+    .new .project:nth-child(4) { grid-column: span 4; }
+    .new .project:nth-child(5) { grid-column: span 3; }
+    .new .project:nth-child(6) { grid-column: span 3; }
+    .new .project__img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #e8e3dc; }
+    .new .project__body { padding: 12px 14px; border-top: 1px solid var(--line); }
+    .new .project__t { margin: 0 0 3px; font-size: 13.5px; font-weight: 500; }
+    .new .project__d { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .new .img-placeholder { width: 100%; aspect-ratio: 4/3; background: linear-gradient(135deg, #ede8e1, #d8d0c6); display: flex; align-items: center; justify-content: center; color: #bbb; font-size: 12px; }
+
+    /* Note explicative */
+    .note-box {
+      background: #fff8f3; border: 1px solid rgba(196,113,74,.25); border-radius: 12px;
+      padding: 14px 16px; margin: 12px 0 0;
+      font-size: 12.5px; color: #8a5a3a; line-height: 1.5;
+    }
+    .note-box strong { display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; }
+  </style>
+</head>
+<body>
+
+<div class="compare-bar">
+  <span class="badge badge--old">Actuel</span>
+  <span>VS</span>
+  <span class="badge badge--new">Refonte proposée</span>
+</div>
+
+<div class="columns">
+
+  <!-- ═══ COLONNE ACTUELLE ═══ -->
+  <div>
+    <div class="col-label col-label--old">Version actuelle</div>
+    <div class="old">
+
+      <div class="topbar">
+        <a class="brand" href="#">
+          <span class="brand__dot"></span>
+          <span class="brand__text">Helena Casulli</span>
+        </a>
+        <nav class="nav">
+          <a class="nav__link" href="#">À propos</a>
+          <a class="nav__link" href="#">Réalisations</a>
+          <a class="nav__link" href="#">Portfolio (PDF)</a>
+          <a class="nav__link" href="#">Contact</a>
+        </nav>
+      </div>
+
+      <section class="hero">
+        <div class="hero__grid">
+          <div>
+            <div class="avatar">
+              <img class="avatar__img" src="assets/img/profile.jpg" alt="Helena Casulli" onerror="this.style.background='#ddd8d0';this.style.display='block';this.style.width='100%';this.style.aspectRatio='1/1';" />
+            </div>
+          </div>
+          <div>
+            <p class="kicker">Étudiante en architecture d'intérieur — ESAM Design (Paris 17e)</p>
+            <h1 class="title">Helena Casulli</h1>
+            <p class="lead--stage">En 2e année d'architecture d'intérieur à l'ESAM Design (Paris 17e). Je recherche un stage (2 mois) — Juin à Septembre 2026</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="#">Voir mon portfolio (PDF) ↗</a>
+              <a class="btn btn--soft" href="#">Voir mon CV 👁️</a>
+              <a class="btn btn--ghost" href="#">Me contacter →</a>
+            </div>
+            <div class="meta">
+              <span class="pill"><span class="pill__dot"></span> Paris / Île-de-France</span>
+              <span class="pill"><span class="pill__dot"></span> Disponible à partir de juin 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">À propos</h2>
+        <p class="sub">Une approche sobre, structurée, attentive aux matières, à la lumière et aux usages.</p>
+        <div class="card">
+          <p style="margin:0;font-size:14.5px;color:#444;">En 2e année d'architecture d'intérieur à l'ESAM Design (Paris 17e), je conçois des espaces fonctionnels et sensibles, en partant des contraintes réelles (circulation, lumière, usage).</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">Réalisations</h2>
+        <p class="sub">Cliquez pour agrandir. Flèches clavier + swipe mobile.</p>
+        <div class="grid">
+          <div class="project"><div class="img-placeholder">projet 1</div><div class="project__body"><h3 class="project__t">Conception 3D</h3><p class="project__d">Logement 15m² (Inspi. Mondrian)</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 2</div><div class="project__body"><h3 class="project__t">Conception 3D</h3><p class="project__d">Logement 15m² (Inspi. Laarman)</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 3</div><div class="project__body"><h3 class="project__t">Conception 3D</h3><p class="project__d">Logement 15m² (Inspi. Laarman)</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 4</div><div class="project__body"><h3 class="project__t">Plan projet Duo</h3><p class="project__d">Logement colocation 25m²</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 5</div><div class="project__body"><h3 class="project__t">Plan coupe 1</h3><p class="project__d">Plan logement 15m²</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 6</div><div class="project__body"><h3 class="project__t">Plan coupe 2</h3><p class="project__d">Plan logement 15m²</p></div></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ═══ COLONNE REFONTE ═══ -->
+  <div>
+    <div class="col-label col-label--new">Refonte proposée</div>
+    <div class="new">
+
+      <div class="topbar">
+        <a class="brand" href="#">
+          <span class="brand__dot"></span>
+          <span class="brand__text">Helena Casulli</span>
+        </a>
+        <nav class="nav">
+          <a class="nav__link" href="#">À propos</a>
+          <a class="nav__link" href="#">Réalisations</a>
+          <a class="nav__link" href="#">Portfolio (PDF)</a>
+          <a class="nav__link" href="#">Contact</a>
+        </nav>
+      </div>
+
+      <section class="hero">
+        <div class="hero__grid">
+          <div>
+            <div class="avatar">
+              <img class="avatar__img" src="assets/img/profile.jpg" alt="Helena Casulli" onerror="this.style.background='linear-gradient(135deg,#e8ddd5,#c8bdb4)';this.style.aspectRatio='3/4';" />
+            </div>
+          </div>
+          <div>
+            <p class="kicker">Architecture d'intérieur · ESAM Design Paris</p>
+            <h1 class="title">Helena Casulli</h1>
+            <p class="lead--stage">En 2e année à l'ESAM Design (Paris 17e). Je recherche un stage de 2 mois — Juin à Septembre 2026</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="#">Voir mon portfolio ↗</a>
+              <a class="btn btn--soft" href="#">Mon CV</a>
+              <a class="btn btn--ghost" href="#">Contact →</a>
+            </div>
+            <div class="meta">
+              <span class="pill"><span class="pill__dot"></span> Paris / Île-de-France</span>
+              <span class="pill"><span class="pill__dot"></span> Disponible juin 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">À propos</h2>
+        <p class="sub">Une approche sobre, structurée, attentive aux matières, à la lumière et aux usages.</p>
+        <div class="card">
+          <p style="margin:0;font-size:14.5px;color:#555;font-family:'DM Sans',system-ui;font-weight:300;line-height:1.7;">En 2e année d'architecture d'intérieur à l'ESAM Design (Paris 17e), je conçois des espaces fonctionnels et sensibles, en partant des contraintes réelles (circulation, lumière, usage).</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">Réalisations</h2>
+        <p class="sub">Cliquez pour agrandir. Flèches clavier + swipe mobile.</p>
+        <div class="grid">
+          <div class="project"><div class="img-placeholder">projet 1 (large)</div><div class="project__body"><h3 class="project__t">Conception 3D</h3><p class="project__d">Logement 15m² (Inspi. Mondrian)</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 2</div><div class="project__body"><h3 class="project__t">Conception 3D</h3><p class="project__d">Logement 15m² (Inspi. Laarman)</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 3</div><div class="project__body"><h3 class="project__t">Conception 3D</h3><p class="project__d">Logement 15m² (Inspi. Laarman)</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 4 (large)</div><div class="project__body"><h3 class="project__t">Plan projet Duo</h3><p class="project__d">Logement colocation 25m²</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 5</div><div class="project__body"><h3 class="project__t">Plan coupe 1</h3><p class="project__d">Plan logement 15m²</p></div></div>
+          <div class="project"><div class="img-placeholder">projet 6</div><div class="project__body"><h3 class="project__t">Plan coupe 2</h3><p class="project__d">Plan logement 15m²</p></div></div>
+        </div>
+      </section>
+
+      <div class="note-box">
+        <strong>Changements illustrés ici</strong>
+        · Titres en <strong>Cormorant Garant</strong> (serif élégant) + corps en <strong>DM Sans</strong><br>
+        · Couleur d'accent <strong>terracotta #c4714a</strong> : dot navbar, ligne sous le nom, bannière stage, pills, bouton primaire<br>
+        · Photo en <strong>rectangle arrondi</strong> (format éditorial 3/4) au lieu du cercle<br>
+        · Bento grid <strong>asymétrique</strong> pour les projets (2 grands + 4 petits)<br>
+        · Kicker en <strong>majuscules espacées</strong> avec la couleur d'accent<br>
+        · Lien "Contact" dans la nav avec <strong>fond terracotta</strong>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
